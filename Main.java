@@ -16,7 +16,6 @@ public class Main {
             System.out.println("Apakah RPL lulus? " + mhs.isLulus("RPL"));
             System.out.println("Apakah SO lulus? " + mhs.isLulus("SO"));
 
-            // ===== Bagian Orang 2: Graph Prasyarat =====
             System.out.println();
             System.out.println("=== Cek Prasyarat Belum Lulus ===");
 
