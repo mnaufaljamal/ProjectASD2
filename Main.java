@@ -4,7 +4,8 @@ public class Main {
 
     private static final String DEFAULT_MK = "matakuliah.csv";
     private static final String DEFAULT_PRASYARAT = "prasyarat.csv";
-    private static final String DEFAULT_MHS = "mhs_01.txt";
+    private static final String DEFAULT_MHS = "mhs_04.txt";
+    // input mahasiswa ini bisa di ganti ya guys, jika file nya ada. dari 0-4
 
     public static void main(String[] args) {
         String fileMK = DEFAULT_MK;

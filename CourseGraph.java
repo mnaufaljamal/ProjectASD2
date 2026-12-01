@@ -32,7 +32,7 @@ public class CourseGraph {
         from.addTetangga(prasyarat); 
     }
 
-    public void loadPrasyarat(String filePath) {
+    public void loadPrasyarat(String filePath) throws IOException {
         try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
             String line;
             boolean pertama = true;
@@ -57,8 +57,6 @@ public class CourseGraph {
 
                 addEdge(matakuliah, prasyarat);
             }
-        } catch (IOException e) {
-            System.out.println("Gagal membaca file " + filePath + ": " + e.getMessage());
         }
     }
 

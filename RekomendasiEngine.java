@@ -59,8 +59,6 @@ public class RekomendasiEngine {
     public Hasil buatRekomendasi(CustomLinkedList<MataKuliah> semuaMK, MahasiswaData mhs) {
         Hasil hasil = new Hasil();
 
-        int jumlahWajibLain = semuaMK.size() - 1;
-
         Node<MataKuliah> current = semuaMK.getHead();
         while (current != null) {
             MataKuliah mk = current.data;
@@ -75,7 +73,7 @@ public class RekomendasiEngine {
             }
 
             if (mk.getKode().equalsIgnoreCase(KODE_SKRIPSI)) {
-                if (mhs.getDaftarLulus().size() < jumlahWajibLain) {
+                if (!semuaWajibLulus(semuaMK, mhs)) {
                     hasil.belumBisa.add(new MKBelumBisa(mk, null, "semua MK wajib harus lulus dulu"));
                 } else {
                     hasil.bisaDiambil.add(mk);
@@ -92,6 +90,18 @@ public class RekomendasiEngine {
         }
 
         return hasil;
+    }
+
+    private boolean semuaWajibLulus(CustomLinkedList<MataKuliah> semuaMK, MahasiswaData mhs) {
+        Node<MataKuliah> current = semuaMK.getHead();
+        while (current != null) {
+            String kode = current.data.getKode();
+            if (!kode.equalsIgnoreCase(KODE_SKRIPSI) && !mhs.isLulus(kode)) {
+                return false;
+            }
+            current = current.next;
+        }
+        return true;
     }
 
     private boolean jadwalCocok(MataKuliah mk, MahasiswaData mhs) {
